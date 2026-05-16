@@ -1,0 +1,100 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/css/dangnhap.css" />
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+    </div>
+</div>
+<div class="outer">
+    <div class="dc dc1"></div>
+    <div class="dc dc2"></div>
+
+    <div class="card">
+        <div class="brand">
+            <div class="brand-name">Trái Cây Tươi</div>
+            <div class="brand-sub">Chào mừng trở lại</div>
+        </div>
+
+        <div class="fruit-strip">
+            <span>🍑</span><span>🍊</span><span>🍋</span><span>🍇</span><span>🥭</span>
+        </div>
+
+        <div class="div-line">
+            <div class="dl"></div>
+            <span class="ds">✦</span>
+            <div class="dl"></div>
+        </div>
+
+        @using (Html.BeginForm("Dangnhap", "Nguoidung", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <p style="color:red; font-size:13px; text-align:center; margin-bottom:10px;">
+                @ViewData["LoiDN"]
+            </p>
+
+            <div class="field">
+                <label>Tên đăng nhập</label>
+                <input type="text" name="TaiKhoan" placeholder="username" />
+            </div>
+
+            <div class="field">
+                <label>Mật khẩu</label>
+                <input type="password" name="MatKhau" id="pw" placeholder="••••••••" />
+                <button type="button" class="eye-btn" onclick="togglePw()" aria-label="Hiện mật khẩu">
+                    <i class="ti ti-eye" id="eye-icon"></i>
+                </button>
+            </div>
+
+            <div class="opts">
+                <label class="remember">
+                    <input type="checkbox" /> Ghi nhớ đăng nhập
+                </label>
+                <a href="#" class="forgot">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="btn">Đăng Nhập</button>
+        }
+
+        <div class="sep">
+            <div class="sep-line"></div>
+            <span class="sep-txt">hoặc</span>
+            <div class="sep-line"></div>
+        </div>
+
+        <div class="footer">
+            Chưa có tài khoản?
+            <a href="@Url.Action("Dangky", "Nguoidung")">Đăng ký ngay</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePw() {
+        var pw = document.getElementById('pw');
+        var ic = document.getElementById('eye-icon');
+        if (pw.type === 'password') {
+            pw.type = 'text';
+            ic.className = 'ti ti-eye-off';
+        } else {
+            pw.type = 'password';
+            ic.className = 'ti ti-eye';
+        }
+    }
+</script>

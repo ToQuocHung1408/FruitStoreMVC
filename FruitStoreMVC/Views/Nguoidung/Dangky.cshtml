@@ -1,0 +1,108 @@
+﻿@model IEnumerable<FruitStoreMVC.Models.KHACHHANG>
+@{
+    ViewBag.Title = "Đăng ký";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<link rel="stylesheet" href="~/Content/css/dangky.css" />
+
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+    </div>
+</div>
+<div class="wrap">
+    <div class="deco-circle"></div>
+    <div class="deco-circle"></div>
+
+    <div class="card">
+        <div class="brand">
+            <div class="brand-name">Trái Cây Tươi</div>
+            <div class="brand-sub">Tạo tài khoản mới</div>
+        </div>
+
+        <div class="fruit-icons">
+            <span class="fruit-icon">🍑</span>
+            <span class="fruit-icon">🍊</span>
+            <span class="fruit-icon">🍋</span>
+            <span class="fruit-icon">🍇</span>
+            <span class="fruit-icon">🥭</span>
+        </div>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-leaf">✦</span>
+            <div class="divider-line"></div>
+        </div>
+
+        @using (Html.BeginForm("Dangky", "Nguoidung", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="field">
+                <label>Họ và tên</label>
+                <input type="text" name="HoTen" placeholder="Vui lòng nhập tên của bạn" />
+                <span class="error">@ViewData["Loi1"]</span>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Tên đăng nhập</label>
+                    <input type="text" name="TaiKhoan" placeholder="username" />
+                    <span class="error">@ViewData["Loi2"]</span>
+                </div>
+                <div class="field">
+                    <label>Mật khẩu</label>
+                    <input type="password" name="MatKhau" placeholder="••••••••" />
+                    <span class="error">@ViewData["Loi3"]</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="Email" placeholder="email@example.com" />
+                <span class="error">@ViewData["Loi5"]</span>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Địa chỉ</label>
+                    <input type="text" name="DiaChiKH" placeholder="Thành phố, Tỉnh" />
+                    <span class="error">@ViewData["Loi6"]</span>
+                </div>
+                <div class="field">
+                    <label>Điện thoại</label>
+                    <input type="tel" name="DienThoaiKH" placeholder="0912 345 678" />
+                    <span class="error">@ViewData["Loi7"]</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Ngày sinh</label>
+                <input type="date" name="NgaySinh" />
+            </div>
+
+            <p style="color:red; font-size:13px;">@ViewData["LoiDB"]</p>
+             <button type="submit" class="btn">Đăng Ký</button>
+        }
+
+        <div class="footer">
+            Đã có tài khoản? <a href="#">Đăng nhập ngay</a>
+        </div>
+    </div>
+</div>
+
+

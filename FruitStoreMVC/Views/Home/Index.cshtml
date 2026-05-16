@@ -1,0 +1,181 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+@model IEnumerable<FruitStoreMVC.Models.SANPHAM>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="hero-left">
+        <div class="hero-tag">Trái Cây Tươi Cao Cấp</div>
+        <h1 class="hero-title">
+            Vị ngon<br />thiên nhiên<br /><em>tươi mỗi</em><br />ngày
+        </h1>
+        <p class="hero-desc">
+            Chúng tôi tuyển chọn những loại trái cây tươi ngon nhất từ khắp các vùng miền — từ trái cây nhiệt đới đến nhập khẩu cao cấp, mang hương vị tự nhiên thuần khiết đến bàn ăn của bạn.
+        </p>
+        <div class="hero-actions">
+            <a href="#" class="btn-primary">Khám Phá Ngay</a>
+            <a href="#" class="btn-outline"><span class="arrow">→</span> Xem Bộ Sưu Tập</a>
+        </div>
+        <div class="hero-stats">
+            <div>
+                <div class="stat-num">80+</div>
+                <div class="stat-label">Loại Trái Cây</div>
+            </div>
+            <div>
+                <div class="stat-num">15K</div>
+                <div class="stat-label">Khách Hàng</div>
+            </div>
+            <div>
+                <div class="stat-num">99%</div>
+                <div class="stat-label">Tươi Mỗi Ngày</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="hero-img-wrap">
+            <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=900&q=80" alt="Trái cây tươi" />
+            <div class="hero-img-overlay"></div>
+        </div>
+        <div class="hero-badge">
+            <div class="badge-label">Giao Hàng Trong Ngày</div>
+            <div class="badge-val">Toàn TP. Cần Thơ</div>
+        </div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+    </div>
+</div>
+<!-- CATEGORIES -->
+<section class="categories">
+    <div class="section-header">
+        <div>
+            <div class="section-tag">Danh Mục</div>
+            <h2 class="section-title">Khám phá<br /><em>sản phẩm mới nhập</em> của chúng tôi</h2>
+        </div>
+        <a href="@Url.Action("SanPham", "Home")" class="section-link">Tất Cả Danh Mục →</a>
+    </div>
+</section>
+<section class="products">
+    <div class="product-grid">
+        @foreach (var item in Model)
+        {
+            <div class="product-card visible">
+                <div class="product-img-wrap">
+                    <a href="@Url.Action("ChiTiet", "SanPham", new { id = item.MaSP })">
+                        <img src="~/Content/images/@item.AnhBia" alt="@item.TenSP" class="product-img">
+                        ntent/images/@item.AnhBia" alt="@item.TenSP" class="product-img">
+                    </a>
+                </div>
+                <div class="product-info">
+                    <a href="@Url.Action("ChiTiet", "SanPham", new { id = item.MaSP })"
+                       style="text-decoration:none; color:inherit;">
+                        <h3 class="product-name">@item.TenSP</h3>
+                    </a>
+                    <div class="product-price">
+                        <span class="price-new">@String.Format("{0:0,0}", item.GiaKM) đ</span>
+                        @if (item.GiaKM > 0)
+                        {
+                            <span class="price-old">@String.Format("{0:0,0}", item.GiaBan) đ</span>
+                        }
+                    </div>
+                    <div class="product-actions">
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+</section>
+<!-- NEWSLETTER -->
+<div class="newsletter">
+    <div class="nl-blob"></div>
+    <div>
+        <div class="nl-tag">Trái cây tươi Newsletter</div>
+        <h2 class="nl-title">Nhận ưu đãi<br /><em>độc quyền</em><br />mỗi tuần</h2>
+    </div>
+    <div class="nl-form">
+        <p class="nl-desc">Đăng ký để nhận thông báo trái cây theo mùa, ưu đãi đặc biệt và công thức sinh tố ngon mỗi tuần. Không spam, chỉ có giá trị thực sự.</p>
+        <div class="nl-input-row">
+            <input class="nl-input" type="email" placeholder="Email của bạn..." />
+            <button class="nl-btn">Đăng Ký</button>
+        </div>
+        <div class="nl-note">✓ Miễn phí  ✓ Hủy bất cứ lúc nào  ✓ Không spam</div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <span class="nav-logo" style="color:rgba(253,246,237,0.8)">Trái cây<span style="color:var(--orange-light);font-style:italic"> tươi</span></span>
+            <p>Chúng tôi tin rằng mỗi bữa ăn xứng đáng có những trái cây tươi ngon nhất. Trái cây tươi — hương vị thiên nhiên, tươi mỗi ngày.</p>
+            <div class="footer-social">
+                <a href="#" class="social-btn">f</a>
+                <a href="#" class="social-btn">in</a>
+                <a href="#" class="social-btn">yt</a>
+                <a href="#" class="social-btn">tk</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Cửa Hàng</h4>
+            <ul>
+                <li><a href="#">Trái Cây Nhiệt Đới</a></li>
+                <li><a href="#">Nhập Khẩu Cao Cấp</a></li>
+                <li><a href="#">Organic & Sạch</a></li>
+                <li><a href="#">Giỏ Quà Tặng</a></li>
+                <li><a href="#">Sấy Khô & Đặc Sản</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Hỗ Trợ</h4>
+            <ul>
+                <li><a href="#">Hướng dẫn bảo quản</a></li>
+                <li><a href="#">Chính sách đổi trả</a></li>
+                <li><a href="#">Vận chuyển</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Liên hệ</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Về Chúng Tôi</h4>
+            <ul>
+                <li><a href="#">Câu chuyện Trái cây tươi</a></li>
+                <li><a href="#">Nhà vườn đối tác</a></li>
+                <li><a href="#">Chứng nhận chất lượng</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Cộng đồng</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-copy">© 2025 Trái cây tươi. Mọi quyền được bảo lưu.</div>
+        <div class="footer-pay">
+            <span class="pay-tag">VISA</span>
+            <span class="pay-tag">MASTERCARD</span>
+            <span class="pay-tag">MOMO</span>
+            <span class="pay-tag">VNPAY</span>
+        </div>
+    </div>
+</footer>

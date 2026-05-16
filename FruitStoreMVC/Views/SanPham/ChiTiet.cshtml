@@ -1,0 +1,290 @@
+﻿@model FruitStoreMVC.Models.SanPhamChiTiet
+@{
+    ViewBag.Title = Model.TenSP;
+    decimal phanTramGiam = 0;
+    if (Model.GiaKM.HasValue && Model.GiaBan > 0)
+    {
+        phanTramGiam = Math.Round((1 - Model.GiaKM.Value / Model.GiaBan) * 100);
+    }
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="~/Content/css/product-detail.css" rel="stylesheet" />
+
+<div class="pd-wrapper">
+
+    <!-- BREADCRUMB -->
+    <nav>
+        <div class="nav-logo">Trái cây<span> Tươi</span></div>
+        <ul class="nav-links">
+            <li><a href="@Url.Action("Index","Home")">Trang Chủ</a></li>
+            <li><a href="@Url.Action("SanPham","Home")">Trái Cây</a></li>
+            <li><a href="#">Giỏ Quà</a></li>
+            <li><a href="#">Dinh Dưỡng</a></li>
+            <li class="auth-dropdown">
+                <div class="auth-menu">
+                    <a href="@Url.Action("DangNhap","Account")" class="auth-item">
+                        <span class="auth-icon"></span> Đăng nhập
+                    </a>
+                    <span class="auth-icon">/</span>
+                    <a href="@Url.Action("DangKy","Account")" class="auth-item">
+                        <span class="auth-icon"></span> Đăng ký
+                    </a>
+                </div>
+            </li>
+            <li>@Html.Action("GioHangPartial", "GioHang")</li>
+        </ul>
+    </nav>
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+            <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+            <span class="marquee-item">Organic Sạch <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+            <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+            <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+            <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+            <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+            <span class="marquee-item">Organic Sạch <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+            <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+            <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+            <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="pd-hero">
+
+        <!-- Ảnh -->
+        <div class="pd-img-wrap">
+            <img src="~/Content/images/@Model.AnhBia" alt="@Model.TenSP" class="pd-main-img" />
+            @if (phanTramGiam > 0)
+            {
+                <div class="pd-badge-sale">–@phanTramGiam%</div>
+            }
+        </div>
+
+        <!-- Thông tin -->
+        <div class="pd-info">
+            <div class="pd-category-label">@Model.TenDM</div>
+
+            <h1 class="pd-title">@Model.TenSP</h1>
+
+            <!-- Đánh giá -->
+            <div class="pd-rating-row">
+                <div class="stars-wrap">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <span class="star @(i <= Math.Round(Model.DiemTrungBinh) ? "filled" : "")">★</span>
+                    }
+                </div>
+                <span class="pd-rating-score">@Model.DiemTrungBinh.ToString("0.0")</span>
+                <span class="pd-rating-text">(@Model.TongSoDanhGia đánh giá)</span>
+            </div>
+
+            <div class="pd-divider"></div>
+
+            <!-- Giá -->
+            <div class="pd-price-block">
+                @if (Model.GiaKM.HasValue)
+                {
+                    <span class="pd-price-sale">@Model.GiaKM.Value.ToString("N0")₫</span>
+                    <span class="pd-price-old">@Model.GiaBan.ToString("N0")₫</span>
+                }
+                else
+                {
+                    <span class="pd-price-sale">@Model.GiaBan.ToString("N0")₫</span>
+                }
+                <span class="pd-unit">/ @Model.DonVi</span>
+            </div>
+
+            @if (phanTramGiam > 0)
+            {
+                <div class="pd-savings">Tiết kiệm @phanTramGiam% so với giá gốc</div>
+            }
+
+            <!-- Tồn kho -->
+            <div class="pd-stock @(Model.ConHang ? "in-stock" : "out-stock")">
+                <span class="dot"></span>
+                @if (Model.ConHang)
+                {
+                    <span>Còn hàng — @Model.SoLuongTon @Model.DonVi</span>
+                }
+                else
+                {
+                    <span>Tạm hết hàng</span>
+                }
+            </div>
+
+            <!-- Nhà vườn -->
+            <div class="pd-supplier">
+                <div class="pd-supplier-icon">🌿</div>
+                <div>
+                    <div class="pd-supplier-name">@Model.TenNhaUng</div>
+                    @if (!string.IsNullOrEmpty(Model.DiaChiNhaUng))
+                    {
+                        <div class="pd-supplier-addr">@Model.DiaChiNhaUng</div>
+                    }
+                </div>
+            </div>
+
+            <!-- Mua hàng -->
+            @if (Model.ConHang)
+            {
+                <div class="pd-buy-section">
+                    <div class="pd-qty-label">Số lượng</div>
+                    <div class="pd-qty-row">
+                        <div class="pd-qty-wrap">
+                            <button type="button" class="qty-btn" onclick="changeQty(-0.5)">−</button>
+                            <input type="number" id="soLuong" value="1"
+                                   min="0.5" max="@Model.SoLuongTon"
+                                   step="0.5" class="qty-input" />
+                            <button type="button" class="qty-btn" onclick="changeQty(0.5)">+</button>
+                        </div>
+                        <button class="btn-add-cart" onclick="themVaoGio()">
+                            Thêm vào giỏ
+                        </button>
+                    </div>
+                    <div id="datmua">
+                        <a href="@Url.Action("DatHang","DonHang", new { imaSP = Model.MaSP,strURL = Request.Url.ToString() })"
+                           class="btn-buy-now">
+                            Mua ngay →
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- TABS MÔ TẢ -->
+    <section class="pd-tabs-section">
+        <div class="tab-bar">
+            <button class="tab-btn active" data-tab="mota">Mô Tả Sản Phẩm</button>
+            <button class="tab-btn" data-tab="nhacungcap">Nhà Vườn</button>
+        </div>
+        <div class="tab-content" id="tab-mota">
+            <div class="pd-description">
+                @Html.Raw(Model.MoTa ?? "<em>Chưa có mô tả cho sản phẩm này.</em>")
+            </div>
+        </div>
+        <div class="tab-content hidden" id="tab-nhacungcap">
+            <p style="font-weight:500; font-size:16px; margin-bottom:6px;">@Model.TenNhaUng</p>
+            <p style="color: var(--text-soft); font-size:14.5px; font-weight:300;">@Model.DiaChiNhaUng</p>
+        </div>
+    </section>
+
+    <!-- ĐÁNH GIÁ -->
+    <section class="pd-reviews">
+        <div class="pd-section-head">
+            <h2 class="pd-section-title">Đánh giá <em>khách hàng</em></h2>
+            @if (Model.DanhSachDanhGia.Any())
+            {
+                <span class="pd-section-count">@Model.TongSoDanhGia đánh giá</span>
+            }
+        </div>
+
+        @if (!Model.DanhSachDanhGia.Any())
+        {
+            <p class="pd-no-review">Chưa có đánh giá nào cho sản phẩm này.</p>
+        }
+        else
+        {
+            <div class="reviews-grid">
+                @foreach (var dg in Model.DanhSachDanhGia)
+                {
+                    var initials = dg.HoTenKH.Length >= 2
+                        ? dg.HoTenKH.Substring(0, 2).ToUpper()
+                        : dg.HoTenKH.ToUpper();
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">@initials</div>
+                            <div class="review-meta">
+                                <div class="review-name">@dg.HoTenKH</div>
+                                <div class="review-date">@dg.NgayDG.ToString("dd/MM/yyyy")</div>
+                            </div>
+                            <div class="review-stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <span class="star @(i <= dg.SoSao ? "filled" : "")">★</span>
+                                }
+                            </div>
+                        </div>
+                        <p class="review-body">@dg.NoiDung</p>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    <!-- SẢN PHẨM LIÊN QUAN -->
+    @if (Model.SanPhamLienQuan.Any())
+    {
+        <section class="pd-related">
+            <div class="pd-section-head">
+                <h2 class="pd-section-title">Có thể bạn <em>cũng thích</em></h2>
+            </div>
+            <div class="related-grid">
+                @foreach (var lq in Model.SanPhamLienQuan)
+                {
+                    <a href="@Url.Action("ChiTiet","SanPham", new { id = lq.MaSP })" class="related-card">
+                        <div class="related-img-wrap">
+                            <img src="~/Content/images/@lq.AnhBia" alt="@lq.TenSP" />
+                        </div>
+                        <div class="related-info">
+                            <div class="related-name">@lq.TenSP</div>
+                            <div>
+                                <span class="related-price">
+                                    @(lq.GiaKM.HasValue
+                                        ? lq.GiaKM.Value.ToString("N0")
+                                        : lq.GiaBan.ToString("N0"))₫
+                                </span>
+                                <span class="related-unit">/ @lq.DonVi</span>
+                            </div>
+                        </div>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+
+</div>
+
+<!-- Toast thông báo -->
+<div class="pd-toast" id="pd-toast">✓ Đã thêm vào giỏ hàng</div>
+
+@* Truyền URL từ Razor sang JS để tránh inline Razor trong file .js *@
+<script>
+    var _addCartUrl = '@Url.Action("ThemGioHang", "GioHang")';
+    var _maSP = @Model.MaSP;
+
+    function changeQty(delta) {
+        var input = document.getElementById('soLuong');
+        if (!input) return;
+        var current = parseFloat(input.value) || 0.5;
+        var max = parseFloat(input.max) || 9999;
+        var next = Math.round((current + delta) * 10) / 10;
+        if (next < 0.5) next = 0.5;
+        if (next > max) next = max;
+        input.value = next;
+    }
+
+    function themVaoGio() {
+        var soLuong = parseFloat(document.getElementById('soLuong').value) || 0.5;
+        var strURL = encodeURIComponent(window.location.href);
+        window.location.href = _addCartUrl
+            + '?iMaSP=' + _maSP
+            + '&soLuong=' + soLuong
+            + '&strURL=' + strURL;
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+            document.querySelectorAll('.tab-content').forEach(function (c) { c.classList.add('hidden'); });
+            btn.classList.add('active');
+            document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+        });
+    });
+</script>

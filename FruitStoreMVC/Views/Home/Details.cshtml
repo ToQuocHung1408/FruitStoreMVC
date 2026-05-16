@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Details";
+}
+@model FruitStoreMVC.Models.SANPHAM
+
+<section class="product-details" style="padding: 100px 10% 50px;">
+    <div style="display: flex; gap: 50px;">
+        <div class="product-img-wrap" style="flex: 1;">
+            <img src="~/Content/Images/@Model.AnhBia" style="width: 100%; border-radius: 20px;" />
+        </div>
+        <div class="product-info" style="flex: 1;">
+            <h1 style="color: var(--orange-deep); font-family: 'Cormorant Garamond';">@Model.TenSP</h1>
+            <p class="price-new" style="font-size: 2rem;">@String.Format("{0:0,0}", Model.GiaBan) đ</p>
+            <div style="margin: 20px 0; color: var(--text-mid);">
+                @Html.Raw(Model.MoTa)
+            </div>
+
+            <div class="qty-wrap">
+                <button type="button" onclick="doiSL(-0.5)">−</button>
+                <input type="number" id="input-sl" value="1"
+                       min="0.5" max="@Model.SoLuongTon" step="0.5" />
+                <button type="button" onclick="doiSL(0.5)">+</button>
+            </div>
+
+            <button type="button" class="btn-them-gio"
+                    onclick="themVaoGio(@Model.MaSP, parseFloat(document.getElementById('input-sl').value))">
+                🛒 Thêm vào giỏ hàng
+            </button>
+        </div>
+    </div>
+</section>

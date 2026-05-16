@@ -1,0 +1,91 @@
+﻿@model IEnumerable<FruitStoreMVC.Models.SANPHAM>
+@{
+    ViewBag.Title = "Sản Phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/Content/css/sanpham.css" />
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+    </div>
+</div>
+<div class="sp-wrap">
+
+    @* THANH TÌM KIẾM + LỌC *@
+    <div class="sp-filter">
+        @using (Html.BeginForm("SanPham", "Home", FormMethod.Get))
+        {
+            <input type="text" name="search" value="@ViewBag.Search" placeholder="Tìm sản phẩm..." class="sp-search" />
+            <select name="maDM" class="sp-select">
+                <option value="0">Tất cả danh mục</option>
+                @foreach (var dm in ViewBag.DanhMuc)
+                {
+                    <option value="@dm.MaDM" @(ViewBag.MaDM == dm.MaDM ? "selected" : "")>
+                        @dm.TenDM
+                    </option>
+                }
+            </select>
+            <button type="submit" class="sp-btn-search">Tìm</button>
+        }
+    </div>
+
+    @* LƯỚI SẢN PHẨM *@
+<section class="products">
+    <div class="product-grid">
+        @foreach (var item in Model)
+        {
+            <div class="product-card visible">
+                <div class="product-img-wrap">
+                    <a href="@Url.Action("ChiTiet", "SanPham", new { id = item.MaSP })">
+                        <img src="~/Content/images/@item.AnhBia" alt="@item.TenSP" class="product-img">
+                    </a>
+                </div>
+                <div class="product-info">
+                    <a href="@Url.Action("ChiTiet", "SanPham", new { id = item.MaSP })"
+                       style="text-decoration:none; color:inherit;">
+                        <h3 class="product-name">@item.TenSP</h3>
+                    </a>
+                    <div class="product-price">
+                        <span class="price-new">@String.Format("{0:0,0}", item.GiaKM) đ</span>
+                        @if (item.GiaKM > 0)
+                        {
+                            <span class="price-old">@String.Format("{0:0,0}", item.GiaBan) đ</span>
+                        }
+                    </div>
+                    <div class="product-actions">
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+</section>
+
+    @* PHÂN TRANG *@
+    @if (ViewBag.TongTrang > 1)
+    {
+        <div class="sp-paging">
+            @for (int i = 1; i <= ViewBag.TongTrang; i++)
+            {
+                <a href="@Url.Action("SanPham", "Home", new { search = ViewBag.Search, maDM = ViewBag.MaDM, trang = i })"
+                   class="sp-page @(ViewBag.Trang == i ? "active" : "")">
+                    @i
+                </a>
+            }
+        </div>
+    }
+
+</div>

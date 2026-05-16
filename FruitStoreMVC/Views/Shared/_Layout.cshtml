@@ -1,0 +1,51 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trái Cây Tươi - Nơi bạn có thể đặt niềm tin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Style.css")" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">Trái cây<span> Tươi</span></div>
+        <ul class="nav-links">
+            <li><a href="@Url.Action("Index","Home")">Trang Chủ</a></li>
+            <li><a href="@Url.Action("SanPham","Home")">Trái Cây</a></li>
+            <li><a href="#">Giỏ Quà</a></li>
+            <li><a href="#">Dinh Dưỡng</a></li>
+            <li class="auth-dropdown">
+                @if (Session["TaiKhoan"] != null)
+                {
+                    <div class="auth-menu">
+                        <span class="auth-item" style="color:#d4956a;">
+                            👤 @Session["HoTen"]
+                        </span>
+                    </div>
+                }
+                else
+                {
+                    <div class="auth-menu">
+                        <a href="@Url.Action("Dangnhap", "Nguoidung")" class="auth-item">
+                            Đăng nhập
+                        </a>
+                        <span class="auth-icon">/</span>
+                        <a href="@Url.Action("Dangky", "Nguoidung")" class="auth-item">
+                            Đăng ký
+                        </a>
+                    </div>
+                }
+            </li>
+            <li>@Html.Action("GioHangPartial", "GioHang")</li>
+        </ul>
+    </nav>
+    @RenderBody()
+</body>
+</html>

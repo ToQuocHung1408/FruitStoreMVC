@@ -1,0 +1,413 @@
+﻿@using FruitStoreMVC.Models
+@model List<FruitStoreMVC.Models.GioHang>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .cart-page {
+        min-height: 80vh;
+        padding: 3rem 2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .cart-heading {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.2rem;
+        font-weight: 300;
+        color: #e8d5b0;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.3rem;
+    }
+
+        .cart-heading span {
+            font-style: italic;
+            color: #c8853a;
+        }
+
+    .cart-subtitle {
+        font-size: 0.82rem;
+        color: #8a7560;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 2.5rem;
+    }
+
+    .cart-empty {
+        text-align: center;
+        padding: 5rem 2rem;
+        color: #8a7560;
+    }
+
+        .cart-empty i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .cart-empty a {
+            color: #c8853a;
+            text-decoration: none;
+            border-bottom: 1px solid #c8853a;
+            padding-bottom: 2px;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+        }
+
+    /* Table */
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 0;
+    }
+
+        .cart-table thead tr {
+            border-bottom: 1px solid #3a2e1e;
+        }
+
+        .cart-table thead th {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #8a7560;
+            font-weight: 400;
+            padding: 0 1rem 1rem;
+            text-align: left;
+        }
+
+            .cart-table thead th.center {
+                text-align: center;
+            }
+
+            .cart-table thead th.right {
+                text-align: right;
+            }
+
+        .cart-table tbody tr {
+            border-bottom: 1px solid #2a2015;
+            transition: background 0.2s;
+        }
+
+            .cart-table tbody tr:hover {
+                background: rgba(200,133,58,0.04);
+            }
+
+        .cart-table tbody td {
+            padding: 1.2rem 1rem;
+            color: #d4c4a0;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+            .cart-table tbody td.center {
+                text-align: center;
+            }
+
+            .cart-table tbody td.right {
+                text-align: right;
+            }
+
+    /* Product cell */
+    .product-cell {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .product-img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #3a2e1e;
+        flex-shrink: 0;
+    }
+
+    .product-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.05rem;
+        color: #e8d5b0;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 3px;
+        transition: color 0.2s;
+    }
+
+        .product-name:hover {
+            color: #c8853a;
+        }
+
+    .product-unit-tag {
+        font-size: 0.72rem;
+        color: #8a7560;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    /* Qty input */
+    .qty-input {
+        width: 70px;
+        background: #1a1208;
+        border: 1px solid #3a2e1e;
+        color: #e8d5b0;
+        padding: 6px 10px;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 0.9rem;
+        font-family: 'DM Sans', sans-serif;
+        transition: border-color 0.2s;
+    }
+
+        .qty-input:focus {
+            outline: none;
+            border-color: #c8853a;
+        }
+
+    /* Price */
+    .price-text {
+        color: #c8853a;
+        font-weight: 500;
+    }
+
+    /* Delete btn */
+    .btn-delete {
+        background: none;
+        border: 1px solid #3a2e1e;
+        color: #8a7560;
+        padding: 6px 14px;
+        border-radius: 4px;
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+    }
+
+        .btn-delete:hover {
+            border-color: #8b3a2a;
+            color: #d4603a;
+            background: rgba(139,58,42,0.1);
+        }
+
+    /* Summary bar */
+    .cart-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1.5rem 1rem;
+        border-top: 1px solid #3a2e1e;
+        margin-top: 0;
+        background: rgba(26,18,8,0.5);
+        border-radius: 0 0 8px 8px;
+    }
+
+    .summary-numbers {
+        display: flex;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+    }
+
+    .summary-item label {
+        display: block;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #8a7560;
+        margin-bottom: 4px;
+    }
+
+    .summary-item .val {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.4rem;
+        color: #e8d5b0;
+        font-weight: 300;
+    }
+
+        .summary-item .val.highlight {
+            color: #c8853a;
+        }
+
+    /* Buttons */
+    .cart-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .btn-cart {
+        padding: 10px 22px;
+        border-radius: 4px;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-update {
+        background: #c8853a;
+        border: 1px solid #c8853a;
+        color: #1a0e04;
+        font-weight: 500;
+    }
+
+        .btn-update:hover {
+            background: #d4944a;
+            border-color: #d4944a;
+        }
+
+    .btn-clear {
+        background: none;
+        border: 1px solid #3a2e1e;
+        color: #8a7560;
+    }
+
+        .btn-clear:hover {
+            border-color: #8b3a2a;
+            color: #d4603a;
+            background: rgba(139,58,42,0.1);
+        }
+
+    .btn-order {
+        background: none;
+        border: 1px solid #c8853a;
+        color: #c8853a;
+    }
+
+        .btn-order:hover {
+            background: rgba(200,133,58,0.1);
+        }
+
+    .cart-wrapper {
+        background: #1e1508;
+        border: 1px solid #3a2e1e;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .table-wrap {
+        padding: 0 0;
+        overflow-x: auto;
+    }
+</style>
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+    </div>
+</div>
+
+<div class="cart-page">
+    <h2 class="cart-heading">Giỏ <span>hàng</span> của bạn</h2>
+    <p class="cart-subtitle">Xem lại và xác nhận đơn hàng trước khi thanh toán</p>
+
+    @if (Model.Count == 0)
+    {
+        <div class="cart-empty">
+            <i class="fa fa-shopping-basket"></i>
+            <p style="margin-bottom:1.5rem; font-size:1rem;">Giỏ hàng của bạn đang trống.</p>
+            <a href="@Url.Action("Index","Home")">← Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        using (Html.BeginForm("CapNhatGioHang", "GioHang", FormMethod.Post))
+        {
+            <div class="cart-wrapper">
+                <div class="table-wrap">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th style="padding-left:1.5rem">Sản phẩm</th>
+                                <th class="center">Đơn giá</th>
+                                <th class="center">Số lượng</th>
+                                <th class="right">Thành tiền</th>
+                                <th class="center">Xóa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td style="padding-left:1.5rem">
+                                        <div class="product-cell">
+                                            <img src="~/Content/images/@item.sAnhBia" class="product-img" alt="@item.sTenSP" />
+                                            <div>
+                                                <a href="@Url.Action("ChiTiet","SanPham", new { id = item.iMaSP })" class="product-name">
+                                                    @item.sTenSP
+                                                </a>
+                                                <span class="product-unit-tag">@item.sDonVi</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="center">
+                                        <span class="price-text">@String.Format("{0:0,0}", item.dDonGia) ₫</span>
+                                    </td>
+                                    <td class="center">
+                                        <input type="number" name="soLuong_@item.iMaSP"
+                                               value="@item.iSoLuong" min="0.5" step="0.5"
+                                               class="qty-input" />
+                                    </td>
+                                    <td class="right">
+                                        <span class="price-text" style="font-size:1rem">
+                                            @String.Format("{0:0,0}", item.dThanhTien) ₫
+                                        </span>
+                                    </td>
+                                    <td class="center">
+                                        <a href="@Url.Action("XoaGioHang","GioHang", new { iMaSP = item.iMaSP })"
+                                           onclick="return confirm('Xóa @item.sTenSP khỏi giỏ hàng?')"
+                                           class="btn-delete">Xóa</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-numbers">
+                        <div class="summary-item">
+                            <label>Tổng số lượng</label>
+                            <div class="val">@ViewBag.TongSoLuong <small style="font-size:0.9rem;color:#8a7560">Kg</small></div>
+                        </div>
+                        <div class="summary-item">
+                            <label>Tổng tiền</label>
+                            <div class="val highlight">@String.Format("{0:0,0}", ViewBag.TongTien) ₫</div>
+                        </div>
+                    </div>
+                    <div class="cart-actions">
+                        <button type="submit" class="btn-cart btn-update">Cập nhật giỏ hàng</button>
+                        <a href="@Url.Action("XoaTatCaGioHang","GioHang")"
+                           onclick="return confirm('Xóa toàn bộ giỏ hàng?')"
+                           class="btn-cart btn-clear">Xóa tất cả</a>
+                        <a href="#" class="btn-cart btn-order">Đặt hàng →</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
