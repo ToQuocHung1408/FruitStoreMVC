@@ -56,7 +56,16 @@
         </div>
         <div class="qty">
             Phí vận chuyển
-            <span>@String.Format("{0:0,0}", ViewBag.PhiVC) ₫</span>
+            @if (ViewBag.IsFreeShip == true)
+            {
+                <span style="color:#155724;font-weight:700;">
+                    MIỄN PHÍ 🎉
+                </span>
+            }
+            else
+            {
+                <span>@String.Format("{0:0,0}", ViewBag.PhiVC) ₫</span>
+            }
         </div>
         <div class="label" style="margin-top:6px;border-top:1px dashed #b6d98a;padding-top:10px;">
             Tổng thanh toán

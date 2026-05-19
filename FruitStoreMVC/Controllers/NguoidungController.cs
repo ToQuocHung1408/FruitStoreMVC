@@ -126,5 +126,11 @@ namespace FruitStoreMVC.Controllers
 
             return RedirectToAction("Index", "Home");
         }
+
+        public ActionResult Dangxuat()
+        {
+            Session.Clear();
+            return RedirectToAction("Index", "Home");
+        }
     }
 }

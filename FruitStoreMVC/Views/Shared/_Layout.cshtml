@@ -28,6 +28,12 @@
                         <span class="auth-item" style="color:#d4956a;">
                             👤 @Session["HoTen"]
                         </span>
+                        <span class="auth-icon">|</span>
+                        <a href="@Url.Action("Dangxuat", "Nguoidung")" class="auth-item"
+                           style="color:#c0392b;"
+                           onclick="return confirm('Bạn có chắc muốn đăng xuất?')">
+                            Đăng xuất
+                        </a>
                     </div>
                 }
                 else

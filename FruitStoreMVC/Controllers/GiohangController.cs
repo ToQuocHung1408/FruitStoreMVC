@@ -153,6 +153,11 @@ namespace FruitStoreMVC.Controllers
             KHACHHANG kh = (KHACHHANG)Session["TaiKhoan"];
             ViewBag.KhachHang = kh;
 
+            // Kiểm tra free ship cho khách ở Cần Thơ
+            bool isFreeShip = !string.IsNullOrEmpty(kh.DiaChiKH)
+                              && kh.DiaChiKH.IndexOf("Cần Thơ", StringComparison.OrdinalIgnoreCase) >= 0;
+            ViewBag.IsFreeShip = isFreeShip;
+
             // Tổng tiền hàng
             ViewBag.TongSoLuong = TongSoLuong();
             ViewBag.TongTienHang = TongTienHang();
@@ -214,7 +219,12 @@ namespace FruitStoreMVC.Controllers
 
             // ── Tính tiền ────────────────────────────────────────────────────────
             decimal tongTienHang = (decimal)TongTienHang();
-            decimal phiVC = ptvc.PhiCoBan ?? 0;
+
+            // Kiểm tra free ship: khách hàng ở Cần Thơ được miễn phí vận chuyển
+            bool isFreeShip = !string.IsNullOrEmpty(kh.DiaChiKH)
+                              && kh.DiaChiKH.IndexOf("Cần Thơ", StringComparison.OrdinalIgnoreCase) >= 0;
+
+            decimal phiVC = isFreeShip ? 0 : (ptvc.PhiCoBan ?? 0);
             decimal tongTien = tongTienHang + phiVC;
 
             // ── Tạo đơn đặt hàng ────────────────────────────────────────────────
@@ -261,6 +271,7 @@ namespace FruitStoreMVC.Controllers
                 TempData["TenPTVC"] = ptvc.TenPTVC;
                 TempData["NgayGiao"] = ngayGiao.ToString("dd/MM/yyyy");
                 TempData["DiaChiGiao"] = kh.DiaChiKH;
+                TempData["IsFreeShip"] = isFreeShip;
 
                 return RedirectToAction("Xacnhandonhang");
             }
@@ -280,7 +291,11 @@ namespace FruitStoreMVC.Controllers
             var dsPTVC = db.PHUONGTHUCVANCHUYENs.ToList();
             ViewBag.DanhSachVC = new SelectList(dsPTVC, "MaVC", "TenPTVC");
             ViewBag.DanhSachVCFull = dsPTVC;
-            ViewBag.KhachHang = Session["TaiKhoan"] as KHACHHANG;
+            KHACHHANG kh2 = Session["TaiKhoan"] as KHACHHANG;
+            ViewBag.KhachHang = kh2;
+            ViewBag.IsFreeShip = kh2 != null
+                                  && !string.IsNullOrEmpty(kh2.DiaChiKH)
+                                  && kh2.DiaChiKH.IndexOf("Cần Thơ", StringComparison.OrdinalIgnoreCase) >= 0;
             ViewBag.TongSoLuong = TongSoLuong();
             ViewBag.TongTienHang = TongTienHang();
             return View("Dathang", gh);
@@ -307,6 +322,7 @@ namespace FruitStoreMVC.Controllers
             ViewBag.TenPTVC = TempData["TenPTVC"];
             ViewBag.NgayGiao = TempData["NgayGiao"];
             ViewBag.DiaChiGiao = TempData["DiaChiGiao"];
+            ViewBag.IsFreeShip = TempData["IsFreeShip"];
 
             return View();
         }
