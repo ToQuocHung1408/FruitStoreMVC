@@ -1,0 +1,350 @@
+﻿*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+    background: #faf7f2;
+    color: #1e2a1e;
+}
+
+.dh-wrapper {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ===== PAGE HEADER ===== */
+.dh-page-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+    .dh-page-title h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.8rem;
+        font-weight: 400;
+        color: #7a2e00;
+        letter-spacing: 0.06em;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .dh-page-title h2::before {
+            content: '🛒';
+            font-size: 1.4rem;
+        }
+
+    .dh-page-title p {
+        color: #a06040;
+        font-size: 0.9rem;
+        margin-top: 4px;
+    }
+
+/* ===== BREADCRUMB ===== */
+.dh-breadcrumb {
+    font-size: 13px;
+    color: #b07050;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .dh-breadcrumb a {
+        color: #7a2e00;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .dh-breadcrumb a:hover {
+            color: #e8621a;
+            text-decoration: underline;
+        }
+
+    .dh-breadcrumb span {
+        color: #d4a080;
+    }
+
+/* ===== SECTION LABELS ===== */
+.dh-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #d4763b;
+    margin-bottom: 10px;
+    padding-left: 2px;
+}
+
+/* ===== CARD WRAPPER ===== */
+.dh-card {
+    background: #ffffff;
+    border: 1px solid #f0e0d0;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(122,46,0,0.07);
+}
+
+/* ===== TABLE ===== */
+.dh-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+    .dh-table thead tr {
+        background: #7a2e00;
+        color: #faf7f2;
+    }
+
+    .dh-table thead th {
+        padding: 13px 16px;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.03em;
+        text-align: center;
+    }
+
+    .dh-table tbody tr {
+        border-bottom: 1px solid #f5ede6;
+        transition: background 0.15s;
+    }
+
+        .dh-table tbody tr:hover {
+            background: #fdf5ef;
+        }
+
+        .dh-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+    .dh-table tbody td {
+        padding: 13px 16px;
+        text-align: center;
+        vertical-align: middle;
+        color: #3a1a0a;
+    }
+
+    .dh-table .td-img img {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #f0d8c8;
+    }
+
+    .dh-table .td-name {
+        text-align: left;
+        font-weight: 500;
+    }
+
+    .dh-table .td-price {
+        color: #7a2e00;
+        font-weight: 600;
+    }
+
+    .dh-table .td-total {
+        color: #e8621a;
+        font-weight: 700;
+    }
+
+.dh-qty-badge {
+    display: inline-block;
+    background: #f5e6d8;
+    color: #7a2e00;
+    border: 1px solid #e8c4a0;
+    border-radius: 20px;
+    padding: 3px 14px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* ===== SUMMARY ROW ===== */
+.dh-summary-row td {
+    background: #fdf0e6;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 18px;
+}
+
+.dh-summary-label {
+    color: #a05030;
+    text-align: right;
+}
+
+.dh-summary-value {
+    color: #e8621a;
+    font-size: 15px;
+}
+
+/* ===== LAYOUT 2 CỘT ===== */
+.dh-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+@media (max-width: 680px) {
+    .dh-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== THÔNG TIN TABLE ===== */
+.dh-info-table {
+    width: 100%;
+    font-size: 14px;
+    border-collapse: collapse;
+}
+
+    .dh-info-table tr {
+        border-bottom: 1px solid #f5ede6;
+    }
+
+        .dh-info-table tr:last-child {
+            border-bottom: none;
+        }
+
+    .dh-info-table td {
+        padding: 12px 18px;
+        vertical-align: middle;
+    }
+
+    .dh-info-table .td-label {
+        color: #a07050;
+        font-size: 13px;
+        width: 42%;
+        font-weight: 500;
+    }
+
+    .dh-info-table .td-value {
+        color: #3a1a0a;
+        font-weight: 600;
+    }
+
+/* ===== INPUT DATE ===== */
+.dh-input-date {
+    border: 1px solid #e8c4a0;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 14px;
+    color: #3a1a0a;
+    background: #fdf5ef;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+    .dh-input-date:focus {
+        border-color: #d4763b;
+        background: #fff;
+    }
+
+/* ===== BUTTON AREA ===== */
+.dh-btn-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 1.25rem 0 0.5rem;
+}
+
+.dh-btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 1.5px solid #7a2e00;
+    background: white;
+    color: #7a2e00;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+    .dh-btn-back:hover {
+        background: #fdf0e6;
+        color: #e8621a;
+    }
+
+.dh-btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 30px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #7a2e00 0%, #d4763b 100%);
+    color: #faf7f2;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: opacity 0.15s, transform 0.1s;
+    box-shadow: 0 4px 14px rgba(122,46,0,0.28);
+}
+
+    .dh-btn-submit:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+    }
+
+    .dh-btn-submit:active {
+        transform: scale(0.98);
+    }
+
+/* ===== TỔNG TIỀN CARD ===== */
+.dh-total-card {
+    background: linear-gradient(135deg, #7a2e00 0%, #d4763b 100%);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+    .dh-total-card .label {
+        color: #f5d5b8;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+        .dh-total-card .label span {
+            display: block;
+            color: #faf7f2;
+            font-size: 19px;
+            font-weight: 800;
+            margin-top: 3px;
+        }
+
+    .dh-total-card .qty {
+        text-align: right;
+        color: #f5d5b8;
+        font-size: 13px;
+    }
+
+        .dh-total-card .qty span {
+            display: block;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+/* ===== VALIDATION ===== */
+.validation-summary-errors {
+    background: #fff3f0;
+    border: 1px solid #f5c0b0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #c0410a;
+    font-size: 13px;
+    margin-bottom: 1rem;
+}

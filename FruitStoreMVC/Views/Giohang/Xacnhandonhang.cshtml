@@ -1,0 +1,78 @@
+﻿@{
+    ViewBag.Title = "XÁC NHẬN ĐƠN HÀNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/css/dathang.css" rel="stylesheet" />
+
+<div class="dh-wrapper">
+
+    @* Breadcrumb *@
+    <div class="dh-breadcrumb">
+        <a href="@Url.Action("Index", "Home")">🏠 Trang chủ</a>
+        <span>›</span>
+        <strong style="color:#1a2e0e">Xác nhận đơn hàng</strong>
+    </div>
+
+    @* Tiêu đề *@
+    <div class="dh-page-title" style="text-align:center;">
+        <div style="font-size:56px;margin-bottom:8px;">✅</div>
+        <h2>ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p>Cảm ơn bạn đã mua hàng tại <strong>Trái Cây Tươi</strong>. Đơn hàng của bạn đang được xử lý.</p>
+    </div>
+
+    @* Card xác nhận *@
+    <div class="dh-card" style="max-width:600px;margin:0 auto 2rem;">
+        <p class="dh-section-label">📋 Chi tiết đơn hàng</p>
+        <table class="dh-info-table">
+            <tr>
+                <td class="td-label">Mã đơn hàng</td>
+                <td class="td-value">
+                    <span style="background:#eaf3de;color:#3b6d11;border-radius:6px;padding:3px 12px;font-weight:700;font-size:14px;">
+                        #@ViewBag.MaDonHang
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="td-label">Phương thức vận chuyển</td>
+                <td class="td-value">@ViewBag.TenPTVC</td>
+            </tr>
+            <tr>
+                <td class="td-label">Địa chỉ giao hàng</td>
+                <td class="td-value">@ViewBag.DiaChiGiao</td>
+            </tr>
+            <tr>
+                <td class="td-label">Ngày giao dự kiến</td>
+                <td class="td-value" style="color:#3b6d11;font-weight:600;">@ViewBag.NgayGiao</td>
+            </tr>
+        </table>
+    </div>
+
+    @* Card tổng tiền *@
+    <div class="dh-total-card" style="max-width:600px;margin:0 auto 2rem;">
+        <div class="label">
+            Tiền hàng
+            <span>@String.Format("{0:0,0}", ViewBag.TongTienHang) ₫</span>
+        </div>
+        <div class="qty">
+            Phí vận chuyển
+            <span>@String.Format("{0:0,0}", ViewBag.PhiVC) ₫</span>
+        </div>
+        <div class="label" style="margin-top:6px;border-top:1px dashed #b6d98a;padding-top:10px;">
+            Tổng thanh toán
+            <span style="color:#1a2e0e;font-size:1.15em;font-weight:700;">@String.Format("{0:0,0}", ViewBag.TongTien) ₫</span>
+        </div>
+    </div>
+
+    @* Thông tin bảo mật *@
+    <div style="max-width:600px;margin:0 auto 1.5rem;padding:12px 16px;background:#f8fbf4;border-radius:10px;border:1px solid #dceacc;font-size:13px;color:#5a8032;text-align:center;">
+        🔒 Đơn hàng của bạn đã được lưu an toàn. Chúng tôi sẽ liên hệ xác nhận sớm nhất.
+    </div>
+
+    @* Nút điều hướng *@
+    <div class="dh-btn-area" style="justify-content:center;gap:1rem;">
+        @Html.ActionLink("🏠 Về trang chủ", "Index", "Home", null, new { @class = "dh-btn-submit" })
+        @Html.ActionLink("🛒 Tiếp tục mua sắm", "SanPham", "Home", null, new { @class = "dh-btn-back" })
+    </div>
+
+</div>

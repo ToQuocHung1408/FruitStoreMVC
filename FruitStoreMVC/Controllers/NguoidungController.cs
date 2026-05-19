@@ -120,7 +120,7 @@ namespace FruitStoreMVC.Controllers
 
             Session["MaKH"] = kh.MaKH;
             Session["HoTen"] = kh.HoTen;
-            Session["TaiKhoan"] = kh.TaiKhoan;
+            Session["TaiKhoan"] = kh;
 
             System.Diagnostics.Debug.WriteLine($"=== SESSION DA LUU: HoTen={Session["HoTen"]}");
 

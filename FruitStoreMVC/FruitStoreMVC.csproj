@@ -163,6 +163,7 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\css\dangky.css" />
     <Content Include="Content\css\dangnhap.css" />
+    <Content Include="Content\css\dathang.css" />
     <Content Include="Content\css\giohang.css" />
     <Content Include="Content\css\Giohangpartial.css" />
     <Content Include="Content\css\product-detail.css" />
@@ -227,6 +228,8 @@
     <Content Include="Views\Nguoidung\Dangky.cshtml" />
     <Content Include="Views\Nguoidung\Dangnhap.cshtml" />
     <Content Include="Views\Home\SanPham.cshtml" />
+    <Content Include="Views\Giohang\Dathang.cshtml" />
+    <Content Include="Views\Giohang\Xacnhandonhang.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

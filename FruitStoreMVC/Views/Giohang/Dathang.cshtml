@@ -1,0 +1,273 @@
+﻿@using FruitStoreMVC.Models
+@model List<GioHang>
+
+@{
+    ViewBag.Title = "ĐƠN ĐẶT HÀNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    KHACHHANG kh = (KHACHHANG)Session["TaiKhoan"];
+
+    // Danh sách PTVC đầy đủ để JS tính phí động
+    var dsPTVC = ViewBag.DanhSachVCFull as List<FruitStoreMVC.Models.PHUONGTHUCVANCHUYEN>;
+    double tongTienHang = ViewBag.TongTienHang;
+}
+
+<link href="~/Content/css/dathang.css" rel="stylesheet" />
+
+<div class="dh-wrapper">
+
+    @* Breadcrumb *@
+    <div class="dh-breadcrumb">
+        <a href="@Url.Action("Index", "Home")">🏠 Trang chủ</a>
+        <span>›</span>
+        <a href="@Url.Action("GioHang", "GioHang")">Giỏ hàng</a>
+        <span>›</span>
+        <strong style="color:#1a2e0e">Đặt hàng</strong>
+    </div>
+
+    @* Tiêu đề trang *@
+    <div class="dh-page-title">
+        <h2>ĐƠN ĐẶT HÀNG</h2>
+        <p>Kiểm tra thông tin và xác nhận đơn hàng của bạn</p>
+    </div>
+
+    @* Thông báo lỗi nếu có *@
+    @if (ViewBag.ThongBao != null)
+    {
+        <div style="background:#fff3cd;border:1px solid #ffc107;border-radius:10px;padding:12px 16px;margin-bottom:1rem;color:#856404;font-size:14px;">
+            ⚠️ @ViewBag.ThongBao
+        </div>
+    }
+
+    @* ===== BẢNG THÔNG TIN HÀNG HÓA ===== *@
+    <p class="dh-section-label">📦 Thông tin hàng hóa</p>
+    <div class="dh-card">
+        <table class="dh-table">
+            <thead>
+                <tr>
+                    <th>Mã sản phẩm</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Ảnh bìa</th>
+                    <th>Số lượng</th>
+                    <th>Đơn giá</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><span style="background:#eaf3de;color:#3b6d11;border-radius:6px;padding:2px 10px;font-weight:600;font-size:13px;">@item.iMaSP</span></td>
+                        <td class="td-name">@item.sTenSP</td>
+                        <td class="td-img">
+                            <img src="~/Content/Images/@item.sAnhBia" alt="@item.sTenSP" />
+                        </td>
+                        <td><span class="dh-qty-badge">@item.iSoLuong @item.sDonVi</span></td>
+                        <td class="td-price">@String.Format("{0:0,0}", item.dDonGia) ₫</td>
+                        <td class="td-total">@String.Format("{0:0,0}", item.dThanhTien) ₫</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @* Tổng tóm tắt *@
+        <table class="dh-table" style="margin-top:0">
+            <tr class="dh-summary-row">
+                <td colspan="3" class="dh-summary-label">
+                    Số lượng: <strong style="color:#1a2e0e">@ViewBag.TongSoLuong</strong>
+                </td>
+                <td colspan="3" class="dh-summary-value">
+                    Tiền hàng: <strong>@String.Format("{0:0,0}", ViewBag.TongTienHang) ₫</strong>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    @* ===== TỔNG TIỀN NỔI BẬT (cập nhật động bằng JS) ===== *@
+    <div class="dh-total-card">
+        <div class="label">
+            Tiền hàng
+            <span id="lblTienHang">@String.Format("{0:0,0}", ViewBag.TongTienHang) ₫</span>
+        </div>
+        <div class="qty" id="rowPhiVC" style="display:none">
+            Phí vận chuyển
+            <span id="lblPhiVC">0 ₫</span>
+        </div>
+        <div class="label" style="margin-top:6px;border-top:1px dashed #b6d98a;padding-top:10px;">
+            Tổng thanh toán
+            <span id="lblTongTien" style="color:#1a2e0e;font-size:1.15em;">@String.Format("{0:0,0}", ViewBag.TongTienHang) ₫</span>
+        </div>
+        <div class="qty">
+            Tổng sản phẩm
+            <span>@ViewBag.TongSoLuong sản phẩm</span>
+        </div>
+    </div>
+
+    @* ===== 2 CỘT: THÔNG TIN KH + FORM ĐẶT HÀNG ===== *@
+    <div class="dh-layout">
+
+        @* Cột trái: Thông tin khách hàng *@
+        <div>
+            <p class="dh-section-label">👤 Thông tin khách hàng</p>
+            <div class="dh-card">
+                <table class="dh-info-table">
+                    <tr>
+                        <td class="td-label">Họ tên</td>
+                        <td class="td-value">@kh.HoTen</td>
+                    </tr>
+                    <tr>
+                        <td class="td-label">Địa chỉ giao</td>
+                        <td class="td-value">@kh.DiaChiKH</td>
+                    </tr>
+                    <tr>
+                        <td class="td-label">Điện thoại</td>
+                        <td class="td-value">@kh.DienThoaiKH</td>
+                    </tr>
+                    <tr>
+                        <td class="td-label">Ngày đặt</td>
+                        <td class="td-value">@DateTime.Now.ToString("dd/MM/yyyy")</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        @* Cột phải: Form đặt hàng *@
+        <div>
+            <p class="dh-section-label">📋 Thông tin đặt hàng</p>
+            <div class="dh-card" style="padding: 1.25rem 1.5rem;">
+
+                @using (Html.BeginForm("Dathang", "GioHang", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    <table class="dh-info-table">
+
+                        @* ── Phương thức vận chuyển ── *@
+                        <tr>
+                            <td class="td-label">Phương thức vận chuyển</td>
+                            <td>
+                                @Html.DropDownList(
+                                         "MaVC",
+                                         ViewBag.DanhSachVC as SelectList,
+                                         "-- Chọn phương thức --",
+                                         new { @class = "dh-input-select", id = "ddlMaVC", required = "required" }
+                                     )
+                            </td>
+                        </tr>
+
+                        @* ── Thời gian dự kiến (tự cập nhật) ── *@
+                        <tr id="rowThoiGian" style="display:none">
+                            <td class="td-label">Thời gian giao dự kiến</td>
+                            <td>
+                                <span id="lblThoiGian" style="color:#3b6d11;font-weight:600;font-size:13px;"></span>
+                            </td>
+                        </tr>
+
+                        @* ── Ngày giao hàng ── *@
+                        <tr>
+                            <td class="td-label">Ngày giao hàng</td>
+                            <td>
+                                <input type="date" name="NgayGiao" id="txtNgayGiao"
+                                       class="dh-input-date" required
+                                       min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" />
+                            </td>
+                        </tr>
+
+                    </table>
+
+                    @* Thông tin bảo mật *@
+                    <div style="margin-top:1.25rem;padding:12px 14px;background:#f8fbf4;border-radius:10px;border:1px solid #dceacc;font-size:13px;color:#5a8032;">
+                        🔒 Thông tin đơn hàng của bạn được bảo mật an toàn
+                    </div>
+
+                    @* Nút đặt hàng *@
+                    <div style="margin-top:1.1rem;">
+                        <input type="submit" value="✅  ĐỒNG Ý ĐẶT HÀNG"
+                               class="dh-btn-submit" style="width:100%;justify-content:center;" />
+                    </div>
+                }
+
+            </div>
+        </div>
+
+    </div>
+
+    @* ===== NÚT TRỞ VỀ ===== *@
+    <div class="dh-btn-area">
+        @Html.ActionLink("← Trở về giỏ hàng", "GioHang", "GioHang", null, new { @class = "dh-btn-back" })
+        <span style="font-size:12px;color:#9ab87a;">* Vui lòng kiểm tra kỹ thông tin trước khi đặt hàng</span>
+    </div>
+
+</div>
+
+@* ===== DỮ LIỆU PTVC CHO JAVASCRIPT ===== *@
+<script>
+    // Nhúng danh sách PTVC từ server vào JS
+    var dsPTVC = [
+        @if (dsPTVC != null)
+        {
+            for (int i = 0; i < dsPTVC.Count; i++)
+            {
+                var p = dsPTVC[i];
+                <text>
+                {
+                    maVC: @p.MaVC,
+                    tenPTVC: "@Html.Raw(p.TenPTVC)",
+                    phiCoBan: @(p.PhiCoBan.HasValue ? p.PhiCoBan.Value : 0),
+                    thoiGianDK: @(p.ThoiGianDK.HasValue ? p.ThoiGianDK.Value : 1)
+                }@(i < dsPTVC.Count - 1 ? "," : "")
+                </text>
+            }
+        }
+    ];
+
+    var tongTienHang = @tongTienHang;
+
+    // Hàm format số tiền kiểu Việt Nam
+    function formatVND(n) {
+        return Math.round(n).toLocaleString('vi-VN') + ' ₫';
+    }
+
+    // Tính và cập nhật giao diện khi chọn PTVC
+    document.getElementById('ddlMaVC').addEventListener('change', function () {
+        var maVC = parseInt(this.value);
+        var ptvc = dsPTVC.find(function (p) { return p.maVC === maVC; });
+
+        if (!ptvc) {
+            // Chưa chọn → ẩn thông tin VC, tổng = tiền hàng
+            document.getElementById('rowPhiVC').style.display   = 'none';
+            document.getElementById('rowThoiGian').style.display = 'none';
+            document.getElementById('lblTongTien').textContent  = formatVND(tongTienHang);
+            document.getElementById('txtNgayGiao').min          = addDays(new Date(), 1);
+            return;
+        }
+
+        // Cập nhật phí vận chuyển
+        document.getElementById('lblPhiVC').textContent          = formatVND(ptvc.phiCoBan);
+        document.getElementById('rowPhiVC').style.display        = 'flex';
+
+        // Cập nhật tổng tiền
+        document.getElementById('lblTongTien').textContent       = formatVND(tongTienHang + ptvc.phiCoBan);
+
+        // Cập nhật thời gian dự kiến
+        document.getElementById('lblThoiGian').textContent       = ptvc.thoiGianDK + ' ngày';
+        document.getElementById('rowThoiGian').style.display     = '';
+
+        // Cập nhật ngày giao tối thiểu
+        var minDate = addDays(new Date(), ptvc.thoiGianDK);
+        document.getElementById('txtNgayGiao').min   = toInputDate(minDate);
+        document.getElementById('txtNgayGiao').value = toInputDate(minDate);
+    });
+
+    function addDays(date, days) {
+        var d = new Date(date);
+        d.setDate(d.getDate() + days);
+        return d;
+    }
+
+    function toInputDate(date) {
+        var m = String(date.getMonth() + 1).padStart(2, '0');
+        var d = String(date.getDate()).padStart(2, '0');
+        return date.getFullYear() + '-' + m + '-' + d;
+    }
+</script>
