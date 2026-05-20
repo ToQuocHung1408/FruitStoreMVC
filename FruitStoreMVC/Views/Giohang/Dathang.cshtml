@@ -16,6 +16,26 @@
 
 <div class="dh-wrapper">
 
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+            <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+            <span class="marquee-item">Organic Sạch <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+            <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+            <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+            <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+            <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+            <span class="marquee-item">Organic Sạch <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+            <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+            <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+            <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        </div>
+    </div>
+
+
     @* Breadcrumb *@
     <div class="dh-breadcrumb">
         <a href="@Url.Action("Index", "Home")">🏠 Trang chủ</a>
@@ -166,11 +186,11 @@
                             <td class="td-label">Phương thức vận chuyển</td>
                             <td>
                                 @Html.DropDownList(
-                                              "MaVC",
-                                              ViewBag.DanhSachVC as SelectList,
-                                              "-- Chọn phương thức --",
-                                              new { @class = "dh-input-select", id = "ddlMaVC", required = "required" }
-                                          )
+                                                   "MaVC",
+                                                   ViewBag.DanhSachVC as SelectList,
+                                                   "-- Chọn phương thức --",
+                                                   new { @class = "dh-input-select", id = "ddlMaVC", required = "required" }
+                                               )
                             </td>
                         </tr>
 

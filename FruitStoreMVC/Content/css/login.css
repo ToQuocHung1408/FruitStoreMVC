@@ -1,0 +1,27 @@
+﻿html, body {
+    height: 100%; /* Đảm bảo cả trang chiếm hết chiều cao màn hình */
+    margin: 0; /* Xóa bỏ khoảng trắng thừa mặc định của trình duyệt */
+}
+
+body {
+    background: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Hãy đổi từ height: 100vh thành min-height: 100vh để co giãn tốt hơn */
+    min-height: 100vh;
+}
+
+.login-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    width: 380px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+}
+
+    .login-box h2 {
+        text-align: center;
+        color: #1D9E75;
+        margin-bottom: 24px;
+    }
