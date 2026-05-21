@@ -1,8 +1,130 @@
-﻿
+﻿@using FruitStoreMVC.Models
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Trang chủ";
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.TieuDe = "Trang chủ";
 }
 
-<h2>Đây là trang chủ admin</h2>
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success" style="margin-bottom:16px;padding:10px 16px;background:#d4edda;color:#155724;border-radius:8px">
+        <i class="ti ti-check"></i> @TempData["ThongBao"]
+    </div>
+}
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger" style="margin-bottom:16px;padding:10px 16px;background:#f8d7da;color:#721c24;border-radius:8px">
+        <i class="ti ti-alert-circle"></i> @TempData["Loi"]
+    </div>
+}
 
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-label">Tổng sản phẩm</div>
+        <div class="stat-val">@ViewBag.TongSP</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Đơn đặt hàng</div>
+        <div class="stat-val">@ViewBag.TongDonHang</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Khách hàng</div>
+        <div class="stat-val">@ViewBag.TongKH</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Doanh thu</div>
+        <div class="stat-val">@String.Format("{0:N0}", ViewBag.DoanhThu) đ</div>
+    </div>
+</div>
+
+<div id="section-sanpham">
+    <div class="section-bar">
+        <span class="section-title">Sản phẩm mới nhất</span>
+        <a href="@Url.Action("SanPham","Admin")" class="btn btn-sm">Xem tất cả →</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ảnh</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá bán</th>
+                    <th>Giá KM</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sp in ViewBag.SanPham as List<SANPHAM>)
+                {
+                    <tr>
+                        <td>
+                            <div class="img-thumb">
+                                @if (!string.IsNullOrEmpty(sp.AnhBia))
+                                {
+                                    <img src="~/Content/images/@sp.AnhBia"
+                                         style="width:36px;height:36px;object-fit:cover;border-radius:6px" />
+                                }
+                                else
+                                {
+                                    <i class="ti ti-apple"></i>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            <strong>@sp.TenSP</strong><br />
+                            <span style="font-size:11px;color:#888">
+                                Mã: #@sp.MaSP · Đơn vị: @sp.DonVi
+                            </span>
+                        </td>
+                        <td>@String.Format("{0:N0}", sp.GiaBan) đ</td>
+                        <td>
+                            @if (sp.GiaKM.HasValue)
+                            {@String.Format("{0:N0}", sp.GiaKM) <text> đ</text> }
+                        else
+                        { <text>—</text>}
+                        </td>
+                        <td>
+                            @if (sp.ConHang == true)
+                            {<span class="badge badge-green">Còn hàng</span> }
+                            else
+                            { <span class="badge badge-red">Hết hàng</span>}
+                        </td>
+                        <td>
+                            <a href="@Url.Action("ChiTiet","Admin", new { id = sp.MaSP })"
+                               class="btn btn-sm btn-info" title="Chi tiết">
+                                Chi tiết
+                            </a>
+                            <a href="@Url.Action("Sua","Admin", new { id = sp.MaSP })"
+                               class="btn btn-sm btn-warning" title="Sửa">
+                                Sửa
+                            </a>
+                            <a href="@Url.Action("Xoa","Admin", new { id = sp.MaSP })"
+                               class="btn btn-sm btn-danger" title="Xóa">
+                                Xóa
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel-row">
+    <div class="panel">
+        <div class="panel-title">Đơn hàng gần đây</div>
+        @foreach (var dh in ViewBag.DonHang as List<DONDATHANG>)
+        {
+            <div class="order-item">
+                <span class="order-num">#@dh.MaDonHang</span>
+                <span class="order-name">@dh.KHACHHANG.HoTen</span>
+                <span class="order-val">@String.Format("{0:N0}", dh.TongTien) đ</span>
+                @if (dh.TinhTrangGiao == true)
+                {<span class="badge badge-green">Đã giao</span> }
+                else
+                { <span class="badge badge-amber">Đang giao</span>}
+            </div>
+        }
+    </div>
+</div>

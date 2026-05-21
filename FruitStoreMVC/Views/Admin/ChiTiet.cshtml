@@ -1,0 +1,82 @@
+﻿@model FruitStoreMVC.Models.SANPHAM
+
+@{
+    ViewBag.Title = "ChiTiet";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Chi Tiết Sản Phẩm</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Tên Sản Phẩm:</dt>
+
+        <dd>
+            @Html.DisplayFor(model => Model.TenSP)
+        </dd>
+
+        <dt>Giá Bán:</dt>
+        <dd>
+        @string.Format("{0:0,0}", Model.GiaBan) VNĐ
+        </dd>
+
+        <dt>Gia KM:</dt>
+        <dd>
+            @string.Format("{0:0,0}", Model.GiaKM) VNĐ
+        </dd>
+
+        <dt>Đơn vị:</dt>
+        <dd>
+            @Html.DisplayFor(model => model.DonVi)
+        </dd>
+
+        <dt>Mô Tả:</dt>
+        <dd style="width:600px; text-align:justify">
+            @Html.DisplayFor(model => model.MoTa)
+        </dd>
+
+        <dt>Ảnh bìa:</dt>
+
+        <dd>
+            <img src="@Url.Content("~/Content/images/"+ Model.AnhBia)" width="120px"/>
+        </dd>
+
+        <dt>Số lượng tồn:</dt>
+        <dd>
+            @Html.DisplayFor(model => model.SoLuongTon)
+        </dd>
+
+        <dt>Còn hàng:</dt>
+        <dd>
+            @Html.DisplayFor(model => model.ConHang)
+        </dd>
+
+        <dt>Ngày cập nhật:</dt>
+        <dd>
+            @string.Format("{0:dd/MM/yyyy}", Model.NgayCapNhat)
+        </dd>
+
+        <dt>Mã danh mục:</dt>
+        <dd>
+            @Html.DisplayFor(model => model.MaDM)
+        </dd>
+
+        <dt>Mã nhà cung cấp:</dt>
+        <dd>
+            @Html.DisplayFor(model => model.MaNhaUng)
+        </dd>
+
+    </dl>
+</div>
+<div>
+    @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+    <div class="form-actions no-color">
+        @Html.ActionLink("Điều chỉnh", "Edit", new { id = Model.MaSP }) |
+        @Html.ActionLink("Xóa sản phẩm", "Xoa", new {id = Model.MaSP}) | 
+        @Html.ActionLink("Trở lại danh sách", "Index")
+    </div>
+            }
+</div>
