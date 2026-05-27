@@ -128,37 +128,27 @@ namespace FruitStoreMVC.Controllers
 
         /// <summary>
         /// GET: Hiển thị trang đặt hàng.
-        /// - Kiểm tra đăng nhập.
-        /// - Kiểm tra giỏ hàng không rỗng.
-        /// - Truyền danh sách phương thức vận chuyển xuống View.
         /// </summary>
         [HttpGet]
         public ActionResult Dathang()
         {
-            // Kiểm tra đăng nhập
             if (Session["TaiKhoan"] == null || !(Session["TaiKhoan"] is KHACHHANG))
                 return RedirectToAction("Dangnhap", "Nguoidung");
 
-            // Kiểm tra giỏ hàng
             List<GioHang> lstGioHang = LayGioHang();
             if (lstGioHang == null || lstGioHang.Count == 0)
                 return RedirectToAction("Index", "Home");
 
-            // Lấy danh sách phương thức vận chuyển
             var dsPTVC = db.PHUONGTHUCVANCHUYENs.ToList();
             ViewBag.DanhSachVC = new SelectList(dsPTVC, "MaVC", "TenPTVC");
-            ViewBag.DanhSachVCFull = dsPTVC; // để JS tính phí động
+            ViewBag.DanhSachVCFull = dsPTVC;
 
-            // Thông tin khách hàng
             KHACHHANG kh = (KHACHHANG)Session["TaiKhoan"];
             ViewBag.KhachHang = kh;
 
-            // Kiểm tra free ship cho khách ở Cần Thơ
             bool isFreeShip = !string.IsNullOrEmpty(kh.DiaChiKH)
                               && kh.DiaChiKH.IndexOf("Cần Thơ", StringComparison.OrdinalIgnoreCase) >= 0;
             ViewBag.IsFreeShip = isFreeShip;
-
-            // Tổng tiền hàng
             ViewBag.TongSoLuong = TongSoLuong();
             ViewBag.TongTienHang = TongTienHang();
 
@@ -167,11 +157,7 @@ namespace FruitStoreMVC.Controllers
 
         /// <summary>
         /// POST: Xử lý đặt hàng.
-        /// - Tạo DONDATHANG với phương thức vận chuyển được chọn.
-        /// - Tính phí VC từ bảng PHUONGTHUCVANCHUYEN.
-        /// - Tổng tiền = tiền hàng + phí VC.
-        /// - Lưu chi tiết đặt hàng (CHITIETDATHANG).
-        /// - Xóa giỏ hàng sau khi đặt thành công.
+        /// ► Trừ SoLuongTon của từng sản phẩm sau khi đặt thành công.
         /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -204,7 +190,23 @@ namespace FruitStoreMVC.Controllers
                 return DatHangThatBai(gh);
             }
 
-            // ── Lấy ngày giao (tùy chọn, nếu View có trường NgayGiao) ───────────
+            // ── Kiểm tra tồn kho trước khi đặt ─────────────────────────────────
+            foreach (var item in gh)
+            {
+                var sp = db.SANPHAMs.FirstOrDefault(p => p.MaSP == item.iMaSP);
+                if (sp != null && sp.SoLuongTon.HasValue && sp.SoLuongTon.Value < (int)item.iSoLuong)
+                {
+                    ViewBag.ThongBao = $"Sản phẩm \"{sp.TenSP}\" chỉ còn {sp.SoLuongTon} {sp.DonVi} trong kho. Vui lòng điều chỉnh số lượng.";
+                    return DatHangThatBai(gh);
+                }
+                if (sp != null && sp.ConHang == false)
+                {
+                    ViewBag.ThongBao = $"Sản phẩm \"{sp.TenSP}\" hiện đã hết hàng.";
+                    return DatHangThatBai(gh);
+                }
+            }
+
+            // ── Lấy ngày giao ───────────────────────────────────────────────────
             DateTime ngayGiao;
             string ngayGiaoStr = collection["NgayGiao"];
             if (!string.IsNullOrEmpty(ngayGiaoStr))
@@ -219,11 +221,8 @@ namespace FruitStoreMVC.Controllers
 
             // ── Tính tiền ────────────────────────────────────────────────────────
             decimal tongTienHang = (decimal)TongTienHang();
-
-            // Kiểm tra free ship: khách hàng ở Cần Thơ được miễn phí vận chuyển
             bool isFreeShip = !string.IsNullOrEmpty(kh.DiaChiKH)
                               && kh.DiaChiKH.IndexOf("Cần Thơ", StringComparison.OrdinalIgnoreCase) >= 0;
-
             decimal phiVC = isFreeShip ? 0 : (ptvc.PhiCoBan ?? 0);
             decimal tongTien = tongTienHang + phiVC;
 
@@ -234,7 +233,7 @@ namespace FruitStoreMVC.Controllers
                 MaVC = maVC,
                 NgayDat = DateTime.Now,
                 NgayGiao = ngayGiao,
-                DiaChiGiao = kh.DiaChiKH,        // dùng địa chỉ mặc định của KH
+                DiaChiGiao = kh.DiaChiKH,
                 TinhTrangGiao = false,
                 DaThanhToan = false,
                 PhiVC = phiVC,
@@ -244,19 +243,35 @@ namespace FruitStoreMVC.Controllers
             try
             {
                 db.DONDATHANGs.InsertOnSubmit(ddh);
-                db.SubmitChanges(); // để lấy MaDonHang vừa tạo
+                db.SubmitChanges(); // lấy MaDonHang vừa tạo
 
-                // ── Lưu chi tiết đặt hàng ───────────────────────────────────────
+                // ── Lưu chi tiết & TRỪ TỒN KHO ─────────────────────────────────
                 foreach (var item in gh)
                 {
                     CHITIETDATHANG ctdh = new CHITIETDATHANG
                     {
                         MaDonHang = ddh.MaDonHang,
                         MaSP = item.iMaSP,
-                        SoLuong = (decimal)item.iSoLuong, // giữ DECIMAL đúng kiểu DB
+                        SoLuong = (decimal)item.iSoLuong,
                         DonGia = (decimal)item.dDonGia
                     };
                     db.CHITIETDATHANGs.InsertOnSubmit(ctdh);
+
+                    // ▼▼▼ TRỪ SỐ LƯỢNG TỒN KHO ▼▼▼
+                    var sanPham = db.SANPHAMs.FirstOrDefault(p => p.MaSP == item.iMaSP);
+                    if (sanPham != null)
+                    {
+                        int soLuongDat = (int)Math.Ceiling(item.iSoLuong);
+                        sanPham.SoLuongTon = (sanPham.SoLuongTon ?? 0) - soLuongDat;
+                        if (sanPham.SoLuongTon < 0) sanPham.SoLuongTon = 0;
+
+                        // Tự động đánh dấu hết hàng nếu tồn kho về 0
+                        if (sanPham.SoLuongTon <= 0)
+                            sanPham.ConHang = false;
+
+                        sanPham.NgayCapNhat = DateTime.Now;
+                    }
+                    // ▲▲▲ KẾT THÚC TRỪ TỒN KHO ▲▲▲
                 }
                 db.SubmitChanges();
 
@@ -277,15 +292,13 @@ namespace FruitStoreMVC.Controllers
             }
             catch (Exception ex)
             {
-                // Ghi log nếu cần: Logger.Error(ex);
                 ViewBag.ThongBao = "Đã xảy ra lỗi khi đặt hàng. Vui lòng thử lại.";
+                System.Diagnostics.Debug.WriteLine("=== LOI DAT HANG: " + ex.Message);
                 return DatHangThatBai(gh);
             }
         }
 
-        /// <summary>
-        /// Helper: Trả về View Dathang kèm dữ liệu cần thiết khi đặt hàng thất bại.
-        /// </summary>
+        /// <summary>Helper: Trả về View Dathang kèm dữ liệu khi thất bại.</summary>
         private ActionResult DatHangThatBai(List<GioHang> gh)
         {
             var dsPTVC = db.PHUONGTHUCVANCHUYENs.ToList();
@@ -305,13 +318,9 @@ namespace FruitStoreMVC.Controllers
         //  PHẦN 4: XÁC NHẬN ĐƠN HÀNG
         // ════════════════════════════════════════════════════════════════════════
 
-        /// <summary>
-        /// Hiển thị trang xác nhận sau khi đặt hàng thành công.
-        /// Lấy thông tin từ TempData (chỉ tồn tại 1 request).
-        /// </summary>
+        /// <summary>Hiển thị trang xác nhận sau khi đặt hàng thành công.</summary>
         public ActionResult Xacnhandonhang()
         {
-            // Nếu không có TempData → người dùng truy cập trực tiếp → về trang chủ
             if (TempData["MaDonHang"] == null)
                 return RedirectToAction("Index", "Home");
 
@@ -323,6 +332,69 @@ namespace FruitStoreMVC.Controllers
             ViewBag.NgayGiao = TempData["NgayGiao"];
             ViewBag.DiaChiGiao = TempData["DiaChiGiao"];
             ViewBag.IsFreeShip = TempData["IsFreeShip"];
+
+            return View();
+        }
+
+        // ════════════════════════════════════════════════════════════════════════
+        //  PHẦN 5: LỊCH SỬ ĐƠN HÀNG
+        // ════════════════════════════════════════════════════════════════════════
+
+        /// <summary>Hiển thị danh sách tất cả đơn hàng của khách hàng đang đăng nhập.</summary>
+        public ActionResult LichSuDonHang()
+        {
+            if (Session["TaiKhoan"] == null || !(Session["TaiKhoan"] is KHACHHANG))
+                return RedirectToAction("Dangnhap", "Nguoidung");
+
+            KHACHHANG kh = (KHACHHANG)Session["TaiKhoan"];
+
+            var dsDonHang = db.DONDATHANGs
+                              .Where(d => d.MaKH == kh.MaKH)
+                              .OrderByDescending(d => d.NgayDat)
+                              .ToList();
+
+            return View(dsDonHang);
+        }
+
+        // ════════════════════════════════════════════════════════════════════════
+        //  PHẦN 6: CHI TIẾT HÓA ĐƠN
+        // ════════════════════════════════════════════════════════════════════════
+
+        /// <summary>Hiển thị chi tiết một đơn hàng theo MaDonHang.</summary>
+        public ActionResult ChiTietDonHang(int id)
+        {
+            if (Session["TaiKhoan"] == null || !(Session["TaiKhoan"] is KHACHHANG))
+                return RedirectToAction("Dangnhap", "Nguoidung");
+
+            KHACHHANG kh = (KHACHHANG)Session["TaiKhoan"];
+
+            // Lấy đơn hàng — chỉ cho phép xem đơn của chính mình
+            DONDATHANG donHang = db.DONDATHANGs
+                                   .FirstOrDefault(d => d.MaDonHang == id && d.MaKH == kh.MaKH);
+
+            if (donHang == null)
+                return RedirectToAction("LichSuDonHang");
+
+            // Lấy chi tiết đơn hàng kèm thông tin sản phẩm
+            var chiTiet = db.CHITIETDATHANGs
+                .Where(c => c.MaDonHang == id)
+                .Select(c => new ChiTietDonHangVM   // ← dùng ViewModel
+                {
+                    ChiTiet = c,
+                    SanPham = db.SANPHAMs.FirstOrDefault(sp => sp.MaSP == c.MaSP)
+                })
+                .ToList();
+
+            ViewBag.ChiTiet = chiTiet;
+
+            // Lấy phương thức vận chuyển
+            var ptvc = db.PHUONGTHUCVANCHUYENs
+                         .FirstOrDefault(p => p.MaVC == donHang.MaVC);
+
+            ViewBag.DonHang = donHang;
+            ViewBag.ChiTiet = chiTiet;
+            ViewBag.KhachHang = kh;
+            ViewBag.TenPTVC = ptvc != null ? ptvc.TenPTVC : "Không rõ";
 
             return View();
         }

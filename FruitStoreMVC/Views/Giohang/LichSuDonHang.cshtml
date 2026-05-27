@@ -1,0 +1,287 @@
+@{ Response.ContentEncoding = System.Text.Encoding.UTF8; }
+@using FruitStoreMVC.Models
+@model List<DONDATHANG>
+
+@{
+    ViewBag.Title = "LICH SU DON HANG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+.lsdh-page {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+.lsdh-breadcrumb {
+    font-size: 13px;
+    color: #b07050;
+    margin-bottom: 1.5rem;
+}
+
+    .lsdh-breadcrumb a {
+        color: #b07050;
+        text-decoration: none;
+    }
+
+.lsdh-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+    .lsdh-title h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.8rem;
+        font-weight: 400;
+        color: #7a2e00;
+        letter-spacing: 0.06em;
+        margin: 0 0 6px 0;
+    }
+
+    .lsdh-title p {
+        color: #a06040;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+.lsdh-count {
+    color: #a07050;
+    font-size: 14px;
+    margin-bottom: 1rem;
+}
+
+.lsdh-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.lsdh-card {
+    display: grid;
+    grid-template-columns: 90px 1fr 160px;
+    gap: 1rem;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #d8cfc5;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: #2c1a0e;
+}
+
+    .lsdh-card:hover {
+        border-color: #b09070;
+        box-shadow: 0 2px 12px rgba(100,60,20,0.12);
+    }
+
+.lsdh-ma {
+    background: #f2e8d8;
+    color: #7a3a00;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.lsdh-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lsdh-ngay {
+    font-size: 12px;
+    color: #907060;
+}
+
+.lsdh-diachi {
+    font-size: 13px;
+    color: #4a3828;
+}
+
+.lsdh-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.lsdh-tien {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #2c1a0e;
+}
+
+.lsdh-tag {
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 2px 10px;
+}
+
+.lsdh-tag-pending {
+    background: #fff3cd;
+    color: #7a5800;
+}
+
+.lsdh-tag-done {
+    background: #f2e0c8;
+    color: #7a3a00;
+}
+
+.lsdh-tag-paid {
+    background: #d0e8ff;
+    color: #0a4080;
+}
+
+.lsdh-xem {
+    font-size: 11px;
+    color: #8b4a10;
+    border: 1px solid #c8906a;
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+
+.lsdh-empty {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #a06040;
+}
+
+.lsdh-empty-icon {
+    font-size: 60px;
+    margin-bottom: 1rem;
+}
+
+.lsdh-empty h3 {
+    font-size: 1.3rem;
+    color: #7a2e00;
+    margin-bottom: 0.5rem;
+}
+
+.lsdh-btn {
+    display: inline-block;
+    margin-top: 1.2rem;
+    background: #7a3a00;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .15s;
+}
+
+    .lsdh-btn:hover {
+        background: #5c2a00;
+    }
+
+.lsdh-back {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #8b4a10;
+    border: 1px solid #c8906a;
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+    .lsdh-back:hover {
+        background: #fdf0e8;
+    }
+    </style>
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+        <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+        <span class="marquee-item">Organic Sạch <span>✦</span></span>
+        <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+        <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+        <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+        <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+    </div>
+</div>
+
+<div class="lsdh-page">
+
+    <div class="lsdh-breadcrumb">
+        <a href="@Url.Action("Index", "Home")">Trang Chủ</a>
+        &rsaquo;
+        <strong style="color:#1a2e0e;">Lịch sử đơn hàng</strong>
+    </div>
+
+    <div class="lsdh-title">
+        <h2>LỊCH SỬ ĐƠN HÀNG</h2>
+        <p>Xem lại tất cả đơn hàng bạn đã đặt tại <strong>Trái Cây Tươi</strong></p>
+    </div>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="lsdh-empty">
+            <div class="lsdh-empty-icon">&#128722;</div>
+            <h3>Bạn chưa có đơn hàng nào</h3>
+            <p>Hãy khám phá các sản phẩm tươi ngon!</p>
+            <a href="@Url.Action("SanPham", "Home")" class="lsdh-btn">Mua ngay</a>
+        </div>
+    }
+    else
+    {
+        <p class="lsdh-count">Tổng cộng <strong>@Model.Count</strong> đơn hàng</p>
+
+        <div class="lsdh-list">
+            @foreach (var dh in Model)
+            {
+                <a href="@Url.Action("ChiTietDonHang", "GioHang", new { id = dh.MaDonHang })" class="lsdh-card">
+
+                    <div class="lsdh-ma">#@dh.MaDonHang</div>
+
+                    <div class="lsdh-info">
+                        <span class="lsdh-ngay">
+                            Ngày đặt: @(dh.NgayDat.HasValue ? dh.NgayDat.Value.ToString("dd/MM/yyyy HH:mm") : "--")
+                            &nbsp;|&nbsp;
+                            Giao: @(dh.NgayGiao.HasValue ? dh.NgayGiao.Value.ToString("dd/MM/yyyy") : "--")
+                        </span>
+                        <span class="lsdh-diachi">
+                            @(string.IsNullOrEmpty(dh.DiaChiGiao) ? "Không có địa chỉ" : dh.DiaChiGiao)
+                        </span>
+                    </div>
+
+                    <div class="lsdh-right">
+                        <span class="lsdh-tien">
+                            @(dh.TongTien.HasValue ? String.Format("{0:0,0}", dh.TongTien) : "--") d
+                        </span>
+                        @if (dh.TinhTrangGiao == true)
+                        {
+                            <span class="lsdh-tag lsdh-tag-done">Đã Giao</span>
+                        }
+                        else
+                        {
+                            <span class="lsdh-tag lsdh-tag-pending">Đang Xử Lý</span>
+                        }
+                        @if (dh.DaThanhToan == true)
+                        {
+                            <span class="lsdh-tag lsdh-tag-paid">Đã Thanh Toán</span>
+                        }
+                        <span class="lsdh-xem">Xem Chi Tiết &rarr;</span>
+                    </div>
+
+                </a>
+            }
+        </div>
+
+        <div style="text-align:center;">
+            <a href="@Url.Action("SanPham", "Home")" class="lsdh-back">Tiếp tục mua sắm</a>
+        </div>
+    }
+
+</div>

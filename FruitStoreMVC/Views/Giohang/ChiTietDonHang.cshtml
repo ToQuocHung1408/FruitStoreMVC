@@ -1,0 +1,471 @@
+@using FruitStoreMVC.Models
+@{
+    ViewBag.Title = "CHI TIẾT ĐƠN HÀNG";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    DONDATHANG dh = ViewBag.DonHang as DONDATHANG;
+    KHACHHANG kh  = ViewBag.KhachHang as KHACHHANG;
+    string tenPTVC = ViewBag.TenPTVC as string ?? "—";
+
+    // chiTiet là anonymous type — dùng dynamic để lấy giá trị
+    var chiTiet = ViewBag.ChiTiet as List<ChiTietDonHangVM>;
+}
+
+<link href="~/Content/css/dathang.css" rel="stylesheet" />
+<style>
+    /* ===== CHI TIẾT HÓA ĐƠN ===== */
+.invoice-wrap {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Header hóa đơn */
+.invoice-header {
+    background: linear-gradient(135deg, #1a0f00 0%, #3d2008 100%);
+    color: #fff;
+    border-radius: 16px 16px 0 0;
+    padding: 2rem 2.5rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.invoice-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+}
+
+    .invoice-brand small {
+        display: block;
+        font-size: 11px;
+        font-weight: 300;
+        letter-spacing: .12em;
+        opacity: .8;
+        margin-top: 2px;
+        text-transform: uppercase;
+    }
+
+.invoice-no {
+    text-align: right;
+}
+
+    .invoice-no .num {
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: .05em;
+    }
+
+    .invoice-no .date {
+        font-size: 12px;
+        opacity: .75;
+        margin-top: 4px;
+    }
+
+/* Body hóa đơn */
+.invoice-body {
+    background: #fff;
+    border: 1px solid #e8ddd0;
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    padding: 2rem 2.5rem;
+}
+
+/* Phần thông tin 2 cột */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@@media (max-width: 580px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.info-block {
+    background: #faf7f2;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+}
+
+    .info-block h4 {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        color: #a07050;
+        margin: 0 0 .7rem 0;
+    }
+
+    .info-block p {
+        font-size: 14px;
+        color: #2c1a0e;
+        margin: 0 0 4px 0;
+    }
+
+        .info-block p strong {
+            color: #7a3a00;
+        }
+
+/* Bảng sản phẩm */
+.product-section h4 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #a07050;
+    margin: 0 0 1rem 0;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+    .product-table thead tr {
+        border-bottom: 2px solid #e8ddd0;
+    }
+
+    .product-table thead th {
+        text-align: left;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: #a07050;
+    }
+
+    .product-table tbody tr {
+        border-bottom: 1px solid #f0ebe4;
+        transition: background .15s;
+    }
+
+        .product-table tbody tr:hover {
+            background: #faf7f2;
+        }
+
+    .product-table td {
+        padding: 10px 10px;
+        vertical-align: middle;
+        color: #2c1a0e;
+    }
+
+    .product-table .col-img {
+        width: 56px;
+    }
+
+    .product-table .col-price,
+    .product-table .col-qty,
+    .product-table .col-total {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+.product-img-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e8ddd0;
+}
+
+.product-img-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: #f0ebe4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+/* Tổng tiền */
+.total-section {
+    margin-top: 1.5rem;
+    border-top: 2px solid #e8ddd0;
+    padding-top: 1.2rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #5a4030;
+    padding: 4px 0;
+}
+
+    .total-row.final {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #2c1a0e;
+        border-top: 1px dashed #c8a882;
+        margin-top: 8px;
+        padding-top: 12px;
+    }
+
+/* Trạng thái */
+.status-bar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+    padding: 1rem 1.2rem;
+    background: #fdf8f2;
+    border-radius: 10px;
+    border: 1px solid #e8cfa8;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.dot-pending {
+    background: #ffc107;
+}
+
+.dot-success {
+    background: #28a745;
+}
+
+.dot-info {
+    background: #0d6efd;
+}
+
+/* Nút hành động */
+.invoice-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.btn-print {
+    background: #fff;
+    color: #7a3a00;
+    border: 1.5px solid #c8906a;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background .15s;
+}
+
+    .btn-print:hover {
+        background: #fdf0e8;
+    }
+
+@@media print {
+    nav, footer, .dh-breadcrumb, .invoice-actions {
+        display: none !important;
+    }
+
+    .invoice-wrap {
+        margin: 0;
+        padding: 0;
+    }
+
+    .invoice-body {
+        border: none;
+    }
+}
+
+</style>
+<div class="invoice-wrap">
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+            <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+            <span class="marquee-item">Organic Sạch <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+            <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+            <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+            <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Nhiệt Đới <span>✦</span></span>
+            <span class="marquee-item">Nhập Khẩu Cao Cấp <span>✦</span></span>
+            <span class="marquee-item">Organic Sạch <span>✦</span></span>
+            <span class="marquee-item">Trái Cây Theo Mùa <span>✦</span></span>
+            <span class="marquee-item">Giỏ Quà Tặng <span>✦</span></span>
+            <span class="marquee-item">Nước Ép Tươi <span>✦</span></span>
+            <span class="marquee-item">Sấy Khô & Đặc Sản <span>✦</span></span>
+        </div>
+    </div>
+
+    @* Breadcrumb *@
+    <div class="dh-breadcrumb" style="max-width:800px;margin:0 auto 1rem;">
+        <a href="@Url.Action("Index", "Home")">🏠 Trang chủ</a>
+        <span>›</span>
+        <a href="@Url.Action("LichSuDonHang", "GioHang")">Lịch sử đơn hàng</a>
+        <span>›</span>
+        <strong style="color:#1a2e0e">Chi tiết đơn #@dh.MaDonHang</strong>
+    </div>
+
+    @* Header xanh lá *@
+    <div class="invoice-header">
+        <div class="invoice-brand">
+            <small>HÓA ĐƠN MUA HÀNG</small>
+        </div>
+        <div class="invoice-no">
+            <div class="num">#@dh.MaDonHang</div>
+            <div class="date">
+                Ngày đặt: @(dh.NgayDat.HasValue ? dh.NgayDat.Value.ToString("dd/MM/yyyy HH:mm") : "—")
+            </div>
+        </div>
+    </div>
+
+    @* Body *@
+    <div class="invoice-body">
+
+        @* Trạng thái đơn *@
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="dot @(dh.TinhTrangGiao == true ? "dot-success" : "dot-pending")"></span>
+                @(dh.TinhTrangGiao == true ? "Đã giao hàng" : "Đang xử lý / Chờ giao")
+            </div>
+            <div class="status-item">
+                <span class="dot @(dh.DaThanhToan == true ? "dot-success" : "dot-pending")"></span>
+                @(dh.DaThanhToan == true ? "Đã thanh toán" : "Chưa thanh toán")
+            </div>
+            <div class="status-item">
+                <span class="dot dot-info"></span>
+                🚚 Giao dự kiến: @(dh.NgayGiao.HasValue ? dh.NgayGiao.Value.ToString("dd/MM/yyyy") : "—")
+            </div>
+        </div>
+
+        @* Thông tin 2 cột *@
+        <div class="info-grid">
+            <div class="info-block">
+                <h4>👤 Thông tin khách hàng</h4>
+                <p><strong>@kh.HoTen</strong></p>
+                <p>📞 @kh.DienThoaiKH</p>
+                <p>✉️ @kh.Email</p>
+            </div>
+            <div class="info-block">
+                <h4>🚚 Thông tin giao hàng</h4>
+                <p>📍 @(string.IsNullOrEmpty(dh.DiaChiGiao) ? "Không có địa chỉ" : dh.DiaChiGiao)</p>
+                <p>🏷️ @tenPTVC</p>
+                <p>📅 Giao dự kiến: @(dh.NgayGiao.HasValue ? dh.NgayGiao.Value.ToString("dd/MM/yyyy") : "—")</p>
+            </div>
+        </div>
+
+        @* Danh sách sản phẩm *@
+        <div class="product-section">
+            <h4>🛒 Sản phẩm đã mua</h4>
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th class="col-img"></th>
+                        <th>Tên sản phẩm</th>
+                        <th class="col-qty">Số lượng</th>
+                        <th class="col-price">Đơn giá</th>
+                        <th class="col-total">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        decimal subTotal = 0;
+                        if (chiTiet != null)
+                        {
+                            foreach (var row in chiTiet)
+                            {
+                                var ct = row.ChiTiet;
+                                var sp = row.SanPham;
+
+                                if (ct == null) { continue; }
+
+                                decimal sl = ct.SoLuong ?? 0;
+                                decimal dg = ct.DonGia ?? 0;
+                                decimal tt = sl * dg;
+                                subTotal += tt;
+                                string tenSP = sp != null ? sp.TenSP : "Sản phẩm #" + ct.MaSP;
+                                string dvt = sp != null ? (sp.DonVi ?? "kg") : "kg";
+                                string anhSP = sp != null ? sp.AnhBia : null;
+
+                                <tr>
+                                    <td class="col-img">
+                                        @if (!string.IsNullOrEmpty(anhSP))
+                                        {
+                                            <img src="@Url.Content("~/Content/images/" + anhSP)" alt="@tenSP" class="product-img-thumb"
+                                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+                                            <div class="product-img-placeholder" style="display:none">🍎</div>
+                                        }
+                                        else
+                                        {
+                                            <div class="product-img-placeholder">🍎</div>
+                                        }
+                                    </td>
+                                    <td>@tenSP</td>
+                                    <td class="col-qty">@sl @dvt</td>
+                                    <td class="col-price">@String.Format("{0:0,0}", dg) ₫</td>
+                                    <td class="col-total" style="font-weight:600;">@String.Format("{0:0,0}", tt) ₫</td>
+                                </tr>
+                            }
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @* Tổng tiền *@
+        <div class="total-section">
+            <div class="total-row">
+                <span>Tiền hàng</span>
+                <span>@String.Format("{0:0,0}", subTotal) ₫</span>
+            </div>
+            <div class="total-row">
+                <span>Phí vận chuyển</span>
+                @if (dh.PhiVC == 0)
+                {
+                    <span style="color:#155724;font-weight:700;">MIỄN PHÍ 🎉</span>
+                }
+                else
+                {
+                    <span>@String.Format("{0:0,0}", dh.PhiVC) ₫</span>
+                }
+            </div>
+            <div class="total-row final">
+                <span>TỔNG THANH TOÁN</span>
+                <span style="color:#c0392b;">@String.Format("{0:0,0}", dh.TongTien) ₫</span>
+            </div>
+        </div>
+
+        @* Ghi chú bảo mật *@
+        <div style="margin-top:1.5rem;padding:12px 16px;background:#f8fbf4;border-radius:10px;border:1px solid #dceacc;font-size:13px;color:#5a8032;text-align:center;">
+            🔒 Hóa đơn này được lưu trữ an toàn. Cảm ơn bạn đã mua hàng tại <strong>Trái Cây Tươi</strong>!
+        </div>
+
+        @* Nút hành động *@
+        <div class="invoice-actions">
+            <a href="@Url.Action("LichSuDonHang", "GioHang")" class="dh-btn-back" style="text-decoration:none;">
+                ← Quay lại lịch sử
+            </a>
+            <button class="btn-print" onclick="window.print()">
+                🖨️ In hóa đơn
+            </button>
+            <a href="@Url.Action("SanPham", "Home")" class="dh-btn-submit" style="text-decoration:none;">
+                🍎 Tiếp tục mua sắm
+            </a>
+        </div>
+
+    </div>
+</div>
